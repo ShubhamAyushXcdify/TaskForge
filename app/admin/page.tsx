@@ -13,6 +13,7 @@ import Settings      from "./settings/settting";
 // import Notifications from "./components/notification";
 
 import {Notifications } from "./components/notification";
+import TaskModal from "./task";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -78,9 +79,9 @@ export default function AdminPage() {
 
       {/* ── Sidebar ──────────────────────────────────────────────────────────── */}
       <aside
-        className={`shrink-0 bg-slate-900 border-r border-slate-800 flex flex-col transition-all duration-300 ${
-          sidebarCollapsed ? "w-16" : "w-60"
-        }`}
+       className={`shrink-0 bg-slate-900 border-r border-slate-800 flex flex-col transition-all duration-300 sticky top-0 h-screen ${
+  sidebarCollapsed ? "w-16" : "w-60"
+}`}
       >
         {/* Logo */}
         <div className={`border-b border-slate-800 flex items-center justify-between ${sidebarCollapsed ? "px-3 py-5" : "px-6 py-5"}`}>
@@ -134,6 +135,9 @@ export default function AdminPage() {
             );
           })}
         </nav>
+        <div className="px-2 pb-1">
+  <TaskModal backendUrl={process.env.NEXT_PUBLIC_BACKEND_URL!} token={session?.user?.token} />
+</div>
 
         {/* Admin badge */}
         <div className={`border-t border-slate-800 ${sidebarCollapsed ? "px-2 py-4" : "px-4 py-4"}`}>
@@ -166,6 +170,8 @@ export default function AdminPage() {
             </h2>
             <p className="text-xs text-slate-500">{tabSubtitles[activeTab]}</p>
           </div>
+          {/* Task Drawer */}
+
 
           {/* Profile dropdown */}
           <div className="relative" ref={profileRef}>
@@ -252,3 +258,5 @@ export default function AdminPage() {
     </div>
   );
 }
+
+
